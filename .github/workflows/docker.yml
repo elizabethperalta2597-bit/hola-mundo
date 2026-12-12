@@ -25,3 +25,6 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/hola-mundo:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/hola-mundo:${{ github.sha }}
+
+      - name: Desplegar en Render
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"

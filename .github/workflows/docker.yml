@@ -11,6 +11,17 @@ jobs:
       - name: Descargar el codigo
         uses: actions/checkout@v4
 
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas unitarias
+        run: python -m pytest -v
+
       - name: Iniciar sesion en Docker Hub
         uses: docker/login-action@v3
         with:
